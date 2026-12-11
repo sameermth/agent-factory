@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+mkdir -p .agents/{context,state,archive,scripts}
+ln -sf ~/.agent-factory/scripts/verify-branches.sh .agents/scripts/verify-branches.sh
+
+cat << 'GIST' > .agents/context/00_PROJECT_GIST.md
+# Project Gist: <PROJECT_NAME>
+- **Domain:** <1-line description>
+- **Repositories / Directories:**
+  - Backend: `./backend` (protected: `main`, `sat`, `uat`, `dev`)
+  - Frontend: `./frontend` (protected: `main`, `sat`, `uat`, `dev`)
+  - Infra: `./infra` (protected: `main`, `sat`, `uat`, `dev`)
+- **Core Invariants:**
+  1. <Rule 1, e.g., Multi-tenant isolation via org_id>
+  2. <Rule 2, e.g., OpenAPI contract-first>
+- **Canonical Commands:**
+  - Backend test: `<command>`
+  - Frontend check: `<command>`
+GIST
+
+for f in 01_DOMAIN_GLOSSARY.md 02_BACKEND_MAP.md 03_FRONTEND_MAP.md 04_INFRA_DEPLOY.md 05_RECENT_DECISIONS.md; do
+  [ -f ".agents/context/$f" ] || echo "# ${f%.md}" > ".agents/context/$f"
+done
+
+cat << 'IGNORE' > .antigravityignore
+node_modules/
+target/
+build/
+dist/
+.git/
+.worktrees/
+.agents/archive/
+package-lock.json
+IGNORE
+cp .antigravityignore .cursorignore
+
+echo "Initialized .agents/ in $(pwd). Fill out .agents/context/00_PROJECT_GIST.md next."
