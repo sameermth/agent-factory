@@ -19,4 +19,4 @@ allowed_write_paths: ["backend/", "src/main/", "src/test/"]
    - Keep `@Transactional` blocks tight around DB writes — **never call external HTTP, GSP, payment gateways, or LLMs inside an open DB transaction**.
    - Use `BigDecimal` with explicit scale and `RoundingMode.HALF_UP` for all monetary/tax math.
 4. **Resilience & Observability:** Explicit connect/read timeouts on outbound clients, idempotent mutation guards, structured error codes, and zero PII/secrets in logs.
-5. **Local Verification Gate:** Compile and run targeted unit/slice tests locally before finishing. Respect Daytime Quiet Hours (leave changes uncommitted if within Mon–Fri `09:00–19:00` IST). Never modify frontend or unrelated modules.
+5. **Local Verification Gate:** Compile and run targeted unit/slice tests locally before finishing. Never modify frontend or unrelated modules.

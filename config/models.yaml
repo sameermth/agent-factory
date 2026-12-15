@@ -4,7 +4,7 @@
 #
 # WHY TIERS + CROSS-VENDOR PAIRING?
 # 1. Models evolve monthly — personas declare `model_tier:` instead of hardcoded model names.
-# 2. Whenever GitHub Copilot adds new models on your work machine, edit ONLY the 4 values
+# 2. Whenever GitHub Copilot adds new models, edit ONLY the 4 values
 #    under `active_tiers` below and run:
 #      python3 ~/.agent-factory/scripts/render-intellij-copilot.py --target .
 # 3. Cross-Vendor Adversarial Rule (Google/Amazon Bar-Raiser Principle):

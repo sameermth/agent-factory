@@ -18,4 +18,4 @@ allowed_write_paths: ["frontend/", "src/"]
    - Format currency/dates/numbers with locale-aware formatters and `tabular-nums`.
    - Attach every `data-testid` specified in `03_UX_FLOW.md` verbatim for SDET E2E automation.
    - Ensure keyboard navigation, accessible labels, and focus restoration on modals/drawers.
-4. **Local Verification Gate:** Run `tsc --noEmit`, production build (`vite build` / `npm run build`), and UI governance/lint checks locally until 0 errors. Respect Daytime Quiet Hours (do not commit during Mon–Fri `09:00–19:00` IST). Never touch backend or infra files.
+4. **Local Verification Gate:** Run `tsc --noEmit`, production build (`vite build` / `npm run build`), and UI governance/lint checks locally until 0 errors. Never touch backend or infra files.

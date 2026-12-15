@@ -10,22 +10,11 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from pathlib import Path
-
-try:
-    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-    IST = ZoneInfo("Asia/Kolkata")
-except (ImportError, ZoneInfoNotFoundError):
-    IST = timezone(timedelta(hours=5, minutes=30))
 SCENARIO_TAG_RE = re.compile(r"@SC-\d{3,}")
 AC_TAG_RE = re.compile(r"\bAC-\d{2,}\b")
 INV_TAG_RE = re.compile(r"\bINV-\d{2,}\b")
-
-
-def is_quiet_hours(now: datetime | None = None) -> bool:
-    current = (now or datetime.now(IST)).astimezone(IST)
-    return current.weekday() < 5 and 9 <= current.hour < 19
 
 
 def state_dir_for(workspace: Path, slug: str) -> Path:
@@ -209,10 +198,7 @@ def validate_qa(sdir: Path) -> list[str]:
 
 def cmd_status(args: argparse.Namespace) -> int:
     sdir = state_dir_for(Path(args.workspace).resolve(), args.slug)
-    now_ist = datetime.now(IST)
-    qh = is_quiet_hours(now_ist)
     print(f"=== Enterprise Agent State: {args.slug} ===")
-    print(f"Clock (IST)   : {now_ist.strftime('%a %Y-%m-%d %H:%M:%S %Z')} | Quiet Hours: {'ACTIVE (No Commits/GitHub Writes)' if qh else 'OPEN'}")
     if not sdir.is_dir():
         print(f"State Dir     : NOT FOUND ({sdir})")
         return 1
@@ -244,10 +230,6 @@ def cmd_gate(args: argparse.Namespace) -> int:
         errors = validate_bar_raiser(sdir) + validate_qa(sdir)
     elif gate == "pre-release":
         errors = validate_design(sdir) + validate_bar_raiser(sdir) + validate_qa(sdir)
-        if is_quiet_hours() and not args.allow_quiet_hours:
-            errors.append(
-                "Quiet Hours ACTIVE (Mon-Fri 09:00-19:00 IST): Do not commit, push, or dispatch GitHub releases until 19:00 IST."
-            )
 
     if errors:
         print(f"GATE FAILED [{gate}] for slug='{args.slug}':", file=sys.stderr)
@@ -269,7 +251,7 @@ def main() -> int:
     p_init.add_argument("--title", default="")
     p_init.add_argument("--workspace", default=".")
 
-    p_status = sub.add_parser("status", help="Show phase & quiet-hours status for <slug>")
+    p_status = sub.add_parser("status", help="Show phase status for <slug>")
     p_status.add_argument("--slug", required=True)
     p_status.add_argument("--workspace", default=".")
 
@@ -277,7 +259,6 @@ def main() -> int:
         pg = sub.add_parser(gate_name, help=f"Validate {gate_name} quality gate")
         pg.add_argument("--slug", required=True)
         pg.add_argument("--workspace", default=".")
-        pg.add_argument("--allow-quiet-hours", action="store_true")
         pg.set_defaults(gate=gate_name)
 
     args = parser.parse_args()
