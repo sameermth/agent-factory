@@ -1,0 +1,13 @@
+{
+  "slug": "{{slug}}",
+  "release_version": "v1.0.0",
+  "promotion_order": ["infra", "backend", "frontend"],
+  "environments": {
+    "dev": { "status": "HEALTHY", "artifact_digest": "", "verified_at": "" },
+    "uat": { "status": "HEALTHY", "artifact_digest": "", "verified_at": "" },
+    "sat": { "status": "HEALTHY", "artifact_digest": "", "verified_at": "" },
+    "prod": { "status": "PENDING_HUMAN_GATE_2", "artifact_digest": "", "verified_at": "" }
+  },
+  "kill_switch_flag": "",
+  "rollback_verified": true
+}

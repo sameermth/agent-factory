@@ -1,0 +1,31 @@
+{
+  "slug": "{{slug}}",
+  "track": "T2",
+  "waves": [
+    {
+      "wave": 1,
+      "tasks": [
+        {
+          "id": "T-BE-01",
+          "owner": "backend-dev",
+          "summary": "Implement additive DB migration, entity, service, and controller matching openapi.yaml",
+          "depends_on": [],
+          "target_files": ["src/main/java/..."],
+          "mapped_scenarios": ["@SC-001", "@SC-002"],
+          "verification_cmd": "./gradlew test --tests '*FeatureTest'",
+          "status": "PENDING"
+        },
+        {
+          "id": "T-UI-01",
+          "owner": "ui-dev",
+          "summary": "Implement typed API client, 6 resilience states, and data-testid hooks",
+          "depends_on": [],
+          "target_files": ["src/app/..."],
+          "mapped_scenarios": ["@SC-001", "@SC-003"],
+          "verification_cmd": "npm run typecheck && npm run build",
+          "status": "PENDING"
+        }
+      ]
+    }
+  ]
+}

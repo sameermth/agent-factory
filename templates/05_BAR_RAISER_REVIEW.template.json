@@ -1,0 +1,19 @@
+{
+  "slug": "{{slug}}",
+  "reviewer_model": "{{adversarial_model}}",
+  "verdict": "APPROVED",
+  "checklist_passed": {
+    "tenant_isolation_idor": true,
+    "authn_rbac": true,
+    "transaction_and_lock_safety": true,
+    "idempotency_and_decimal_precision": true,
+    "zero_downtime_migration": true,
+    "query_and_memory_bounds": true,
+    "openapi_and_ux_contract_fidelity": true,
+    "failure_modes_and_timeouts": true,
+    "secrets_and_pii_hygiene": true,
+    "kill_switch_readiness": true
+  },
+  "blocking_findings": [],
+  "non_blocking_notes": []
+}
