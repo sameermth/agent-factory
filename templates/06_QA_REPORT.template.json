@@ -1,0 +1,26 @@
+{
+  "slug": "{{slug}}",
+  "status": "PASS",
+  "scenario_coverage": {
+    "@SC-001": "FeatureServiceTest#happyPathCreatesRecord",
+    "@SC-002": "FeatureSecurityTest#crossTenantAccessRejected403",
+    "@SC-003": "FeatureIdempotencyTest#duplicateKeyReturnsSameResult"
+  },
+  "suites_executed": [
+    {
+      "name": "backend-unit-and-slice",
+      "command": "./gradlew test",
+      "passed": 12,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "frontend-typecheck-build-e2e",
+      "command": "npm run typecheck && npm run build",
+      "passed": 4,
+      "failed": 0,
+      "exit_code": 0
+    }
+  ],
+  "failure_excerpt": ""
+}

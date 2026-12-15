@@ -1,0 +1,50 @@
+# Enterprise Multi-Model Routing Configuration
+# Single source of truth for mapping abstract capability tiers to concrete LLM names
+# in GitHub Copilot (IntelliJ IDEA / VS Code) or CLI orchestrators.
+#
+# WHY TIERS + CROSS-VENDOR PAIRING?
+# 1. Models evolve monthly — personas declare `model_tier:` instead of hardcoded model names.
+# 2. Whenever GitHub Copilot adds new models on your work machine, edit ONLY the 4 values
+#    under `active_tiers` below and run:
+#      python3 ~/.agent-factory/scripts/render-intellij-copilot.py --target .
+# 3. Cross-Vendor Adversarial Rule (Google/Amazon Bar-Raiser Principle):
+#    Always assign `adversarial_review` to a DIFFERENT model family/vendor than `frontier_code`
+#    (e.g., if builders run on Claude, run Bar-Raiser on OpenAI o-series/GPT or Gemini Pro)
+#    to eliminate correlated model blind spots.
+# 4. Set `omit_model_frontmatter: true` if your enterprise Copilot policy restricts pinning
+#    models in `.agent.md` and you prefer selecting the model manually in the Copilot Chat dropdown.
+
+omit_model_frontmatter: false
+
+active_tiers:
+  # Used by: Orchestrator (00), Domain Analyst/BA (02), Distributed Architect (03), Tech Lead (06)
+  deep_reasoning: "Claude Opus 4.6"
+
+  # Used by: UX Architect (04), SRE/Platform Eng (05), Backend Dev (07), UI Dev (08), Staff SDET (10)
+  frontier_code: "Claude Sonnet 4.6"
+
+  # Used by: Principal Bar-Raiser & Security Reviewer (09) — keep DIFFERENT family from frontier_code!
+  adversarial_review: "GPT-5.4"
+
+  # Used by: Product Owner (01), Release Manager (11)
+  fast_synthesis: "GPT-4.1"
+
+# Quick Reference Presets (copy any block's values into `active_tiers` above):
+#
+# Preset A (Anthropic Build + OpenAI Adversarial):
+#   deep_reasoning: "Claude Opus 4.6"
+#   frontier_code: "Claude Sonnet 4.6"
+#   adversarial_review: "o3"
+#   fast_synthesis: "GPT-4.1"
+#
+# Preset B (OpenAI Reasoning + Anthropic Build + Gemini Fast):
+#   deep_reasoning: "o3"
+#   frontier_code: "Claude Sonnet 4.6"
+#   adversarial_review: "Gemini 2.5 Pro"
+#   fast_synthesis: "Gemini 2.5 Flash"
+#
+# Preset C (Copilot Enterprise Default / Fallback):
+#   deep_reasoning: "Claude Sonnet 4"
+#   frontier_code: "Claude Sonnet 4"
+#   adversarial_review: "GPT-4.1"
+#   fast_synthesis: "GPT-4o"

@@ -1,0 +1,11 @@
+{
+  "slug": "{{slug}}",
+  "title": "{{title}}",
+  "track": "T2",
+  "current_phase": 1,
+  "human_gate_1_approved": false,
+  "human_gate_2_approved": false,
+  "retry_count": 0,
+  "max_retries": 3,
+  "updated_at": "{{timestamp}}"
+}

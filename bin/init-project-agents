@@ -1,22 +1,47 @@
 #!/usr/bin/env bash
 set -euo pipefail
-mkdir -p .agents/{context,state,archive,scripts}
-ln -sf ~/.agent-factory/scripts/verify-branches.sh .agents/scripts/verify-branches.sh
 
-cat << 'GIST' > .agents/context/00_PROJECT_GIST.md
+FACTORY_DIR="${AGENT_FACTORY_HOME:-$HOME/.agent-factory}"
+WITH_INTELLIJ=false
+
+for arg in "$@"; do
+  case "$arg" in
+    --intellij|--copilot)
+      WITH_INTELLIJ=true
+      ;;
+    --help|-h)
+      echo "Usage: init-project-agents [--intellij]"
+      echo "  Scaffolds .agents/ state/context directories and (with --intellij) renders"
+      echo "  GitHub Copilot Custom Agents, Slash Prompts, Path Instructions & IntelliJ Run Configs."
+      exit 0
+      ;;
+  esac
+done
+
+mkdir -p .agents/{context,state,archive,scripts}
+ln -sf "$FACTORY_DIR/scripts/verify-branches.sh" .agents/scripts/verify-branches.sh
+ln -sf "$FACTORY_DIR/scripts/validate-gate.py" .agents/scripts/validate-gate.py
+
+if [ ! -f .agents/context/00_PROJECT_GIST.md ]; then
+  cat << 'GIST' > .agents/context/00_PROJECT_GIST.md
 # Project Gist: <PROJECT_NAME>
 - **Domain:** <1-line description>
 - **Repositories / Directories:**
-  - Backend: `./backend` (protected: `main`, `sat`, `uat`, `dev`)
-  - Frontend: `./frontend` (protected: `main`, `sat`, `uat`, `dev`)
-  - Infra: `./infra` (protected: `main`, `sat`, `uat`, `dev`)
+  - Backend: `./backend` (protected: `main`, `sat`, `uat`, `develop`)
+  - Frontend: `./frontend` (protected: `main`, `sat`, `uat`, `develop`)
+  - Infra: `./infra` (protected: `main`, `sat`, `uat`, `develop`)
+- **Ordered Engineering Tenets:**
+  1. Tenant isolation & data/ledger integrity over feature speed
+  2. Backward-compatible zero-downtime DB & API evolution
+  3. Idempotent retries & bounded failure blast radius
 - **Core Invariants:**
-  1. <Rule 1, e.g., Multi-tenant isolation via org_id>
-  2. <Rule 2, e.g., OpenAPI contract-first>
-- **Canonical Commands:**
-  - Backend test: `<command>`
-  - Frontend check: `<command>`
+  1. <Rule 1, e.g., Multi-tenant isolation via verified token org_id>
+  2. <Rule 2, e.g., OpenAPI 3.1 contract-first, zero unbounded queries>
+- **Canonical Verification Commands:**
+  - Backend test: `<e.g., ./gradlew test>`
+  - Frontend check: `<e.g., npm run typecheck && npm run build>`
 GIST
+fi
 
 for f in 01_DOMAIN_GLOSSARY.md 02_BACKEND_MAP.md 03_FRONTEND_MAP.md 04_INFRA_DEPLOY.md 05_RECENT_DECISIONS.md; do
   [ -f ".agents/context/$f" ] || echo "# ${f%.md}" > ".agents/context/$f"
@@ -33,5 +58,9 @@ dist/
 package-lock.json
 IGNORE
 cp .antigravityignore .cursorignore
+
+if [ "$WITH_INTELLIJ" = true ]; then
+  python3 "$FACTORY_DIR/scripts/render-intellij-copilot.py" --target "$(pwd)"
+fi
 
 echo "Initialized .agents/ in $(pwd). Fill out .agents/context/00_PROJECT_GIST.md next."
