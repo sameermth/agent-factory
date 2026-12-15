@@ -2,7 +2,7 @@
 
 A state-driven, multi-agent Principal Engineering SDLC workflow modeled on **Google** (Design Docs, Readability, Atomic Diffs), **Amazon** (Working Backwards, Tenets, Bar-Raiser, Operational Readiness Review), **Netflix** (Paved-Road Resilience, Blast-Radius Isolation), and **Rubrik** (Zero-Trust Data Integrity, Idempotency, Concurrency Invariants).
 
-Works with **Antigravity**, **GitHub Copilot (IntelliJ IDEA / VS Code)**, **Cursor**, and CLI agents — using **Python 3.9+ standard library only** (zero `pip` dependencies, corporate-firewall friendly).
+Works with **Antigravity**, **GitHub Copilot (IntelliJ IDEA / VS Code)**, **Cursor**, and CLI agents — using **Python 3.9+ standard library only** (zero `pip` dependencies).
 
 ---
 
@@ -97,7 +97,7 @@ This scaffolds:
 ├── config/
 │   └── models.yaml            # Abstract tier -> concrete LLM model mapping
 ├── docs/
-│   └── INTELLIJ_COPILOT_WORK_MACHINE_SETUP.md
+│   └── INTELLIJ_COPILOT_SETUP.md
 ├── personas/                  # 12 role definitions (00-orchestrator .. 11-rm)
 ├── rules/
 │   └── git-branching.md       # Expand/contract zero-downtime branching rules

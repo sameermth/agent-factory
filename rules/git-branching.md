@@ -4,8 +4,7 @@
 2. **Branch Naming & Base:**
    - Standard work: `feature/<slug>` (or `feat/<slug>` per repo convention) cut from latest `origin/develop` (or `origin/dev`) — NEVER from `main`.
    - Urgent production hotfix: `hotfix/<slug>` cut from active `origin/release/*` or `origin/main`, back-merged to `develop` after production health verification.
-   - During **Quiet Hours (Mon–Fri 09:00–19:00 IST)**: Reuse the single active `feature/*` branch in each touched Git repo and keep changes **uncommitted** until the evening/weekend flush.
-3. **Parallel Worktree Isolation (Monorepo):** When multiple Build Squad agents edit disjoint modules simultaneously outside quiet hours in a monorepo, Tech Lead may provision isolated worktrees under `.worktrees/<slug>-be`, `.worktrees/<slug>-fe`, `.worktrees/<slug>-infra`.
+3. **Parallel Worktree Isolation (Monorepo):** When multiple Build Squad agents edit disjoint modules simultaneously in a monorepo, Tech Lead may provision isolated worktrees under `.worktrees/<slug>-be`, `.worktrees/<slug>-fe`, `.worktrees/<slug>-infra`.
 4. **Zero-Downtime Promotion Order (Expand -> Code -> Contract):**
    - Never couple destructive schema changes (`DROP COLUMN`, `RENAME`, tightening `NOT NULL` without default) with application rollout in the same release.
    - Promote strictly in order: `infra` -> `backend (with additive DB expand migration)` -> `frontend` -> `(follow-up release: DB contract migration)` across `dev -> uat -> sat -> main` with immutable artifact digests (zero rebuild between UAT and Prod).

@@ -43,13 +43,4 @@ Classify every brief into one of 3 execution tracks before Phase 1:
 
 ## Branching & Multi-Repo Rules
 Follow `~/.agent-factory/rules/git-branching.md` strictly before running any Git command.
-
-## GitHub Quiet Hours, Single-Branch Uncommitted Workflow & 19:00 Flush Policy (Global)
-Applies globally to **all Git-tracked repositories** (including any new repo). If a directory is **not yet maintaining version control** (no `.git`), this rule does not apply.
-- **Mon–Fri, 09:00–19:00 IST (`Asia/Kolkata`)**: Zero GitHub write activity (`git push`, PR create/merge/edit/comment, issue create/edit/comment/close, project updates, releases, workflow dispatches, mutating GitHub API calls). Read-only remote inspection (`git fetch`, `gh pr list`, `gh issue list`) remains allowed.
-- **Daytime Local Workflow (09:00–19:00 IST — Single Branch, No Commits)**:
-  - Work on a **single `feature/*` branch** per repo (cut from `origin/develop` or default base) and **do NOT commit** during quiet hours — keep all verified changes uncommitted in the working tree so no commit timestamps need restamping in the evening.
-  - Maintain queue specs in `~/.agent-factory/state/quiet_hours_todo.md` (or your configured `$QUIET_HOURS_TODO_FILE`) for **issue creation only** (not branch tracking).
-- **Evening / Weekend Flush (19:00+ IST Mon–Fri, or Sat–Sun anytime)**:
-  - Create all pending GitHub issues from the queue, then commit the uncommitted working tree changes **fresh** on the single working branch with `Refs #<id>` (naturally stamped outside quiet hours — zero restamping needed) → push that single branch & merge 1 consolidated PR → clear the flushed items from the queue.
 - **Pre-Push Hard Gates**: Never use `--no-verify` or bypass pre-push / hook guards.

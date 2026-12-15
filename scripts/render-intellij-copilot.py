@@ -119,7 +119,7 @@ You operate inside a state-driven Principal Engineering Organization modeled on 
    - `T3 (ARCH_CRITICAL)`: DB migration, billing/ledger, AuthN/AuthZ/tenancy, distributed state, or hot path -> Full RFC + Expand/Contract DB + Failure Modes + Kill-Switch.
 4. **Adversarial Separation of Duties:** Code authors (`@07-backend-dev`, `@08-ui-dev`) NEVER self-approve. `@09-bar-raiser` (mapped to `{tiers['adversarial_review']}`) and `@10-sdet` must both pass before release.
 5. **Hard Gates:** Run `python3 ~/.agent-factory/scripts/validate-gate.py <design|plan|bar-raiser|qa|pre-release> --slug <slug>`. Stop at **Human Gate 1** (post-Phase 3) and **Human Gate 2** (pre-Prod cutover).
-6. **Git & Quiet Hours (`Asia/Kolkata`):** If the directory has `.git`, enforce Mon–Fri `09:00–19:00` IST Quiet Hours (work on a single `feature/*` branch with **zero commits** and **zero GitHub writes**; queue issue specs only; commit fresh & open 1 PR after `19:00` IST). Never use `--no-verify` or `git push --force`.
+6. **Git Hygiene:** Follow `~/.agent-factory/rules/git-branching.md`. Never use `--no-verify` or `git push --force`.
 """
 
 
@@ -205,7 +205,7 @@ description: "Triage a new feature/bug brief into T1/T2/T3 and initialize .agent
 Act as `@00-orchestrator` (read `~/.agent-factory/personas/00-orchestrator.md` and `.agents/context/00_PROJECT_GIST.md`).
 1. Derive a concise kebab-case `<slug>` from the user's brief and classify complexity into `T1` (`FAST_PATH`), `T2` (`STANDARD`), or `T3` (`ARCH_CRITICAL`).
 2. Run `python3 ~/.agent-factory/scripts/validate-gate.py init --slug <slug> --track <T1|T2|T3> --title "<Title>"`.
-3. Output a 4-line summary stating `<slug>`, chosen track + rationale, Quiet-Hours status, and the exact next agent/slash-prompt to invoke.
+3. Output a 4-line summary stating `<slug>`, chosen track + rationale, and the exact next agent/slash-prompt to invoke.
 """,
         "01-po-prd.prompt.md": """---
 description: "Phase 1: Generate Working-Backwards 01_PRD.md with Ordered Tenets & AC-xx criteria"
@@ -235,7 +235,7 @@ description: "Phase 4: Audit 100% @SC-xxx traceability, prepare working branch, 
 Act as `@06-team-lead` (follow `.github/agents/06-team-lead.agent.md`) for `<slug>`.
 1. Verify Human Gate 1 was approved by the user.
 2. Audit 100% traceability across `01_PRD.md` -> `02_ACCEPTANCE.feature` -> `openapi.yaml` -> `03_UX_FLOW.md`.
-3. Prepare the working `feature/*` branch per `~/.agent-factory/rules/git-branching.md` and Quiet-Hours rules.
+3. Prepare the working `feature/*` branch per `~/.agent-factory/rules/git-branching.md`.
 4. Write `.agents/state/<slug>/04_TASK_BOARD.json` with disjoint `target_files` per wave, then run `python3 ~/.agent-factory/scripts/validate-gate.py plan --slug <slug>`.
 """,
         "05-build-wave.prompt.md": """---
@@ -243,7 +243,7 @@ description: "Phase 5: Execute Backend, Frontend, and SRE tasks from 04_TASK_BOA
 ---
 Execute Phase 5 Build tasks from `.agents/state/<slug>/04_TASK_BOARD.json` for `<slug>` (or the specific task ID requested by the user):
 - Follow `.github/agents/07-backend-dev.agent.md` for backend tasks, `.github/agents/08-ui-dev.agent.md` for UI tasks, and `.github/agents/05-pe.agent.md` for infra tasks.
-- Run each task's `verification_cmd` locally until green and update task status in `04_TASK_BOARD.json`. Do NOT `git commit` during Mon–Fri `09:00–19:00` IST Quiet Hours.
+- Run each task's `verification_cmd` locally until green and update task status in `04_TASK_BOARD.json`.
 """,
         "06-bar-raiser-audit.prompt.md": """---
 description: "Phase 6: Run Adversarial Cross-Model Security & Principal Code Review (05_BAR_RAISER_REVIEW.json)"
@@ -261,12 +261,12 @@ Act as `@10-sdet` (follow `.github/agents/10-sdet.agent.md`) for `<slug>`.
 3. Execute test suites, write `.agents/state/<slug>/06_QA_REPORT.json`, and run `python3 ~/.agent-factory/scripts/validate-gate.py qa --slug <slug>`.
 """,
         "08-release-prep.prompt.md": """---
-description: "Phase 8: Run pre-release gate, enforce Quiet-Hours policy, write 07_RELEASE_NOTES.md, and stop at Human Gate 2"
+description: "Phase 8: Run pre-release gate, write 07_RELEASE_NOTES.md, and stop at Human Gate 2"
 ---
 Act as `@11-rm` (follow `.github/agents/11-rm.agent.md`) for `<slug>`.
 1. Run `python3 ~/.agent-factory/scripts/validate-gate.py pre-release --slug <slug>`.
 2. Write `.agents/state/<slug>/07_RELEASE_NOTES.md` and `.agents/state/<slug>/07_DEPLOY_AUDIT.json`.
-3. If Quiet Hours are active, queue the issue spec for the 19:00 IST flush and stop. Otherwise promote `dev -> uat -> sat` and STOP at **Human Gate 2** before `main` cutover.
+3. Promote `dev -> uat -> sat` and STOP at **Human Gate 2** before `main` cutover.
 """,
         "09-po-closure.prompt.md": """---
 description: "Phase 9: Audit production delivery vs PRD, refresh .agents/context maps, and write 08_STORY_CLOSURE.md"
@@ -279,7 +279,7 @@ description: "Track T1 Fast-Path for small bugfixes/refactors (<= 80 LOC, no DB/
 ---
 Execute Track `T1 (FAST_PATH)` for `<slug>`:
 1. Initialize `00_STATE.json` (`--track T1`) and write concise `01_PRD.md` (`AC-01` + tenets), `02_USER_STORIES.md` (`INV-01`), and `02_ACCEPTANCE.feature` (`@SC-001` regression + negative case).
-2. Implement the minimal fix on the active `feature/*` branch (uncommitted if Quiet Hours) and run local build + unit tests.
+2. Implement the minimal fix on the active `feature/*` branch and run local build + unit tests.
 3. Stop and prompt the user to run `/06-bar-raiser-audit` (on the adversarial model) followed by `/07-sdet-verify`.
 """,
     }
@@ -289,7 +289,7 @@ def render_intellij_run_configs() -> dict[str, str]:
     factory_scripts = "~/.agent-factory/scripts"
     return {
         "Agent__1_Status_Dashboard.xml": f"""<component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Agent: 1 · Story Status &amp; Quiet-Hours Check" type="ShConfigurationType">
+  <configuration default="false" name="Agent: 1 · Story Status Check" type="ShConfigurationType">
     <option name="SCRIPT_TEXT" value="python3 {factory_scripts}/validate-gate.py status --slug &quot;$AGENT_SLUG&quot;" />
     <option name="INDEPENDENT_SCRIPT_PATH" value="true" />
     <option name="SCRIPT_PATH" value="" />

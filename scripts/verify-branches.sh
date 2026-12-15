@@ -18,7 +18,7 @@ for repo in "$@"; do
       exit 1
     fi
     if [[ "$ALLOW_DIRTY" == "false" && -n "$(git -C "$repo" status --porcelain)" ]]; then
-      echo "ERROR: $repo has uncommitted changes (use --allow-dirty during Daytime Quiet Hours)" >&2
+      echo "ERROR: $repo has uncommitted changes (pass --allow-dirty to permit uncommitted changes)" >&2
       exit 1
     fi
   fi

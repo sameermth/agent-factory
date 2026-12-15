@@ -1,10 +1,10 @@
-# Work-Machine Setup Guide: Enterprise 12-Agent Orchestration in IntelliJ IDEA + GitHub Copilot
+# Setup Guide: Enterprise 12-Agent Orchestration in IntelliJ IDEA + GitHub Copilot
 
 This guide walks through setting up the **Google / Amazon / Netflix / Rubrik-grade Principal Engineering Orchestration** natively inside **IntelliJ IDEA** using **GitHub Copilot Agent Mode** and configurable multi-model routing.
 
 ---
 
-## 1. Install `~/.agent-factory` on Your Work Machine
+## 1. Install `~/.agent-factory`
 
 Copy or clone `~/.agent-factory` to `$HOME/.agent-factory` (macOS/Linux) or `%USERPROFILE%\.agent-factory` (Windows), and add `bin/` to `PATH`:
 
@@ -14,7 +14,7 @@ export AGENT_FACTORY_HOME="$HOME/.agent-factory"
 export PATH="$AGENT_FACTORY_HOME/bin:$PATH"
 ```
 
-Zero external Python packages (`pip`) are required — both `validate-gate.py` and `render-intellij-copilot.py` use **Python 3.9+ standard library only** so they run cleanly behind corporate firewalls/proxies.
+Zero external Python packages (`pip`) are required — both `validate-gate.py` and `render-intellij-copilot.py` use **Python 3.9+ standard library only**.
 
 ---
 
@@ -37,9 +37,9 @@ active_tiers:
   python3 ~/.agent-factory/scripts/render-intellij-copilot.py \
     --set-tier frontier_code="Claude Sonnet 4.7" \
     --set-tier adversarial_review="o4" \
-    --target /path/to/work-repo
+    --target /path/to/your-repo
   ```
-- **If corporate Copilot policy forbids pinning `model:` in `.agent.md`:** Set `omit_model_frontmatter: true` in `models.yaml` (each `.agent.md` still embeds a `<!-- Capability Tier -->` header telling you which model tier to pick in the Copilot Chat dropdown).
+- **If your Copilot policy forbids pinning `model:` in `.agent.md`:** Set `omit_model_frontmatter: true` in `models.yaml` (each `.agent.md` still embeds a `<!-- Capability Tier -->` header telling you which model tier to pick in the Copilot Chat dropdown).
 
 ---
 
@@ -65,12 +65,12 @@ IntelliJ GitHub Copilot reads global MCP servers from:
 
 ---
 
-## 4. Bootstrap Any Work Repository (Single Repo or Multi-Repo Root)
+## 4. Bootstrap Any Repository (Single Repo or Multi-Repo Root)
 
 From the root of your IntelliJ project (for multi-repo microservices, open a **parent workspace directory** in IntelliJ that contains `./backend`, `./frontend`, `./infra` as attached IntelliJ modules):
 
 ```bash
-cd /path/to/work-project
+cd /path/to/your-project
 init-project-agents --intellij
 ```
 
@@ -82,7 +82,7 @@ This generates:
 5. `.github/prompts/*.prompt.md` — 11 `/slash-commands` invokable in IntelliJ Copilot Chat
 6. `.idea/runConfigurations/Agent__*.xml` — 4 one-click actions in IntelliJ's top Run toolbar (`Status`, `Validate Design Gate`, `Validate Pre-Release Gate`, `Re-Sync Copilot Models`)
 
-> **Tip for Corporate Repos Where You Don't Want to Commit `.github/agents`:** Add `.github/agents/`, `.github/prompts/`, `.github/instructions/`, and `.agents/` to `.git/info/exclude` (local-only Git exclude — never touches the team's shared `.gitignore`!).
+> **Tip for Shared Repos Where You Don't Want to Commit `.github/agents`:** Add `.github/agents/`, `.github/prompts/`, `.github/instructions/`, and `.agents/` to `.git/info/exclude` (local-only Git exclude — never touches the team's shared `.gitignore`!).
 
 ---
 
