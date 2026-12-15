@@ -10,11 +10,14 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
-IST = ZoneInfo("Asia/Kolkata")
+try:
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    IST = ZoneInfo("Asia/Kolkata")
+except (ImportError, ZoneInfoNotFoundError):
+    IST = timezone(timedelta(hours=5, minutes=30))
 SCENARIO_TAG_RE = re.compile(r"@SC-\d{3,}")
 AC_TAG_RE = re.compile(r"\bAC-\d{2,}\b")
 INV_TAG_RE = re.compile(r"\bINV-\d{2,}\b")

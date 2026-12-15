@@ -33,19 +33,28 @@ Every task is triaged into one of three execution tracks (`T1`, `T2`, `T3`) and 
 
 ---
 
-## Quick Start
+## Quick Start (macOS, Linux, Windows)
+
+Choose your platform directory for complete setup instructions, or run the installer directly:
+
+| Platform | Setup Directory | Quick Install Command |
+|---|---|---|
+| **macOS** | [`mac/`](./mac/README.md) | `./mac/setup.sh` (or `./setup.sh`) |
+| **Linux / WSL2** | [`linux/`](./linux/README.md) | `./linux/setup.sh` (or `./setup.sh`) |
+| **Windows (PowerShell/CMD)** | [`windows/`](./windows/README.md) | `powershell -ExecutionPolicy Bypass -File .\windows\setup.ps1` |
 
 ### 1. Fork & Clone
-Fork this repository on GitHub, then clone it to your machine:
-
 ```bash
+# macOS / Linux
 git clone https://github.com/<your-username>/agent-factory.git ~/.agent-factory
-cd ~/.agent-factory
-./setup.sh
-source ~/.zshrc   # or ~/.bashrc
+cd ~/.agent-factory && ./setup.sh
 ```
-
-*(If you clone to another path, `./setup.sh` automatically symlinks `~/.agent-factory` to your clone.)*
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/<your-username>/agent-factory.git "$env:USERPROFILE\.agent-factory"
+cd "$env:USERPROFILE\.agent-factory"
+powershell -ExecutionPolicy Bypass -File .\windows\setup.ps1
+```
 
 ### 2. Configure Multi-Model Routing (`config/models.yaml`)
 Personas declare abstract capability tiers (`deep_reasoning`, `frontier_code`, `adversarial_review`, `fast_synthesis`) instead of hardcoded model names. Edit `config/models.yaml` to match the models available in your environment:
@@ -79,9 +88,12 @@ This scaffolds:
 ```
 .
 ├── AGENTS.md                  # Global Principal Engineering constitution & state machine
-├── setup.sh                   # One-command local installer
+├── setup.sh                   # OS-detecting Unix installer (dispatches to mac/ or linux/)
+├── mac/                       # Complete macOS setup (setup.sh + README.md)
+├── linux/                     # Complete Linux / WSL2 setup (setup.sh + README.md)
+├── windows/                   # Complete Windows setup (setup.ps1, bin/, README.md)
 ├── bin/
-│   └── init-project-agents    # Project bootstrap CLI
+│   └── init-project-agents    # macOS/Linux project bootstrap CLI
 ├── config/
 │   └── models.yaml            # Abstract tier -> concrete LLM model mapping
 ├── docs/
